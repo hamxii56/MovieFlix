@@ -6,7 +6,10 @@ const loadingDiv = document.getElementById("loading");
 const errorDiv = document.getElementById("error");
 const modal = document.getElementById("modal");
 
-const API_KEY = "2f4d64d4";
+// Get your FREE key at https://www.omdbapi.com/apikey.aspx and paste it below.
+// The app does not work without a key — OMDb needs one for every request.
+// Never commit a real key to a public repo.
+const API_KEY = "YOUR_OMDB_API_KEY";
 
 searchForm.addEventListener("submit", async(e) => {
     e.preventDefault();
@@ -21,6 +24,11 @@ searchForm.addEventListener("submit", async(e) => {
 });
 
 async function searchMovies(name) {
+    if (!API_KEY || API_KEY === "YOUR_OMDB_API_KEY") {
+        showError("Add your free OMDb API key in script.js — see README.");
+        return;
+    }
+
     loadingDiv.style.display = "block";
     errorDiv.style.display = "none";
     movieGrid.innerHTML = "";
@@ -53,7 +61,7 @@ function displayMovies(movies) {
     movieGrid.innerHTML = "";
 
     movies.forEach(movie => {
-        const poster = movie.Poster === "N/A" ? "https://via.placeholder.com/300x450?text=No+Poster" : movie.Poster;
+        const poster = movie.Poster === "N/A" ? "https://placehold.co/300x450?text=No+Poster" : movie.Poster;
 
         const card = `
             <div class="card" data-id="${movie.imdbID}">
@@ -86,7 +94,7 @@ async function getMovieDetails(id) {
             modal.innerHTML = `
                 <div class="modal-content">
                     <span class="close">&times;</span>
-                    <img src="${data.Poster !== "N/A" ? data.Poster : 'https://via.placeholder.com/300x450?text=No+Poster'}" alt="${data.Title}">
+                    <img src="${data.Poster !== "N/A" ? data.Poster : 'https://placehold.co/300x450?text=No+Poster'}" alt="${data.Title}">
                     <div class="modal-text">
                         <h2>${data.Title} (${data.Year})</h2>
                         <p><strong>IMDB:</strong> ${data.imdbRating} ⭐ | <strong>Runtime:</strong> ${data.Runtime}</p>

@@ -23,3 +23,17 @@ A responsive movie search app built with vanilla JavaScript and OMDb API. Search
 1. Clone the repo:
    ```bash
    git clone https://github.com/hamxii56/MovieFlix.git
+   cd MovieFlix
+   ```
+2. Get a free OMDb API key (see below) and paste it into `script.js` (`const API_KEY = "..."`).
+3. Open `index.html` in your browser — no build step needed.
+
+### **OMDb API Key (free)**
+1. Go to https://www.omdbapi.com/apikey.aspx and choose the free plan (1,000 requests/day).
+2. OMDb emails you an API key.
+3. Paste it in `script.js`:
+   ```js
+   const API_KEY = "your-key-here";
+   ```
+
+> The live demo needs a key too — without one, searches show a message asking for the key. Never commit a real key to a public repo.
